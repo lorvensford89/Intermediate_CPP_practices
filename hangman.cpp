@@ -1,5 +1,9 @@
 // This is a hangman game tutorial
 
+
+// TODO: Clean up the program
+//       Add More features
+
 #include <iostream>
 #include <string>
 #include <vector>
