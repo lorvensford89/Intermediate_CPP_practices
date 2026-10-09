@@ -2,6 +2,9 @@
 
 #include <iostream>
 #include <string>
+#include <vector>
+#include <fstream>
+#include <time.h>
 
 static void PrintMessage(std::string message, bool printTop = true, bool printBottom = true) {
 
@@ -114,9 +117,34 @@ static bool PrintWordAndCheckWin(std::string word, std::string guessed) {
 
     return won;
 }
+
+std::string LoadRandomWord(std::string path) {
+
+    int lineCount = 0;
+    std::string word;
+    std::vector<std::string> v;
+
+    std::ifstream reader(path);
+    if (reader.is_open()) {
+        while(std::getline(reader, word)) {
+            v.push_back(word);
+        }
+
+        int randomLine = rand() % v.size();
+        word = v.at(randomLine);    // 1 2 3 4 5
+        reader.close();
+    }
+
+    return word;
+
+}
+
 int main() {
 
+    srand(time(0));
     std::string guesses = "ABHJIKKLL";
+    std::string wordToGuess = LoadRandomWord("words.txt");
+    std::cout << wordToGuess << std::endl << std::endl;
 
     PrintMessage("HANG MAN IS COOL");
     DrawHangman(9);
