@@ -1,2 +1,2 @@
 # Practices
-These are just practices in C/C++ that I just save.
+These are just practices in C/C++ from tutorials and my own programs.
