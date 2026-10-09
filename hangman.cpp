@@ -118,7 +118,7 @@ static bool PrintWordAndCheckWin(std::string word, std::string guessed) {
     return won;
 }
 
-std::string LoadRandomWord(std::string path) {
+static std::string LoadRandomWord(std::string path) {
 
     int lineCount = 0;
     std::string word;
@@ -139,18 +139,56 @@ std::string LoadRandomWord(std::string path) {
 
 }
 
+static int TriesLeft(std::string word, std::string guessed) {
+
+    int error{ 0 };
+    for (int i = 0; i < guessed.length(); i++) {
+        if (word.find(guessed[i]) == std::string::npos){
+            error++;
+        }
+    }
+
+    return error;
+}
+
 int main() {
 
     srand(time(0));
-    std::string guesses = "ABHJIKKLL";
-    std::string wordToGuess = LoadRandomWord("words.txt");
-    std::cout << wordToGuess << std::endl << std::endl;
+    std::string guesses;
+    std::string WordToGuess = LoadRandomWord("words.txt");
+    int tries{ 0 };
+    bool win = false;
 
-    PrintMessage("HANG MAN IS COOL");
-    DrawHangman(9);
-    PrintAvailableLetters(guesses);
-    PrintMessage("Guess the word");
-    PrintWordAndCheckWin("ALEXES", guesses);
+    do {
+
+        system("cls");
+        PrintMessage("HANGMAN");
+        DrawHangman(tries);
+        PrintAvailableLetters(guesses);
+        PrintMessage("Guess the word");
+        PrintWordAndCheckWin(WordToGuess, guesses);
+
+        if (win) {
+            break;
+        }
+
+        char x;
+        std::cout << ">";
+        std::cin >> x;
+
+        if (guesses.find(x) == std::string::npos) {
+            guesses += x;
+        }
+
+        tries = TriesLeft(WordToGuess, guesses);
+
+
+    } while(tries < 10);
+
+    
+    
+   
+    
 
     getchar();
 
