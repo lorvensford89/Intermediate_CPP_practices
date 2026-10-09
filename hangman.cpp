@@ -5,6 +5,7 @@
 #include <vector>
 #include <fstream>
 #include <time.h>
+//#include <Windows.h>
 
 static void PrintMessage(std::string message, bool printTop = true, bool printBottom = true) {
 
@@ -17,7 +18,7 @@ static void PrintMessage(std::string message, bool printTop = true, bool printBo
     }
     bool front = true;
 
-    for (int i = message.length(); i < 33; i++) {
+    for (std::size_t i = message.length(); i < 33; i++) {
         if (front)
             message = " " + message;
         else
@@ -54,10 +55,10 @@ static void DrawHangman(int guessCount = 0) {
 		PrintMessage("", false, false);
 
 	if (guessCount == 4)
-		PrintMessage("/", false, false);
+		PrintMessage("/  ", false, false);
 	
     if (guessCount == 5)
-        PrintMessage("/|", false, false);
+        PrintMessage("/| ", false, false);
 
     if (guessCount >= 6)
         PrintMessage("/|\\", false, false);
@@ -104,7 +105,7 @@ static bool PrintWordAndCheckWin(std::string word, std::string guessed) {
 
     bool won = true;
     std::string s;
-    for (int i = 0; i < word.length(); i++) {
+    for (std::size_t i{ 0 }; i < word.length(); i++) {
         if (guessed.find(word[i]) == std::string::npos) {
             won = false;
             s += "_";
@@ -142,7 +143,7 @@ static std::string LoadRandomWord(std::string path) {
 static int TriesLeft(std::string word, std::string guessed) {
 
     int error{ 0 };
-    for (int i = 0; i < guessed.length(); i++) {
+    for (std::size_t i{ 0 }; i < guessed.length(); i++) {
         if (word.find(guessed[i]) == std::string::npos){
             error++;
         }
@@ -153,7 +154,7 @@ static int TriesLeft(std::string word, std::string guessed) {
 
 int main() {
 
-    srand(time(0));
+    srand(time(0)); // type: std::time_t
     std::string guesses;
     std::string WordToGuess = LoadRandomWord("words.txt");
     int tries{ 0 };
@@ -166,14 +167,14 @@ int main() {
         DrawHangman(tries);
         PrintAvailableLetters(guesses);
         PrintMessage("Guess the word");
-        PrintWordAndCheckWin(WordToGuess, guesses);
+        win = PrintWordAndCheckWin(WordToGuess, guesses);
 
         if (win) {
             break;
         }
 
         char x;
-        std::cout << ">";
+        std::cout << "> ";
         std::cin >> x;
 
         if (guesses.find(x) == std::string::npos) {
@@ -185,12 +186,19 @@ int main() {
 
     } while(tries < 10);
 
-    
+    if (win) {
+        PrintMessage("YOU WON");
+    } else {
+        PrintMessage("GAME OVER");
+    }
     
    
     
-
-    getchar();
+    system("pause");
+    int c = getchar();
+    if (c == EOF) {
+        // handle EOF if needed
+    }
 
 
     return 0;
