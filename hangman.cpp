@@ -34,7 +34,6 @@ static void PrintMessage(std::string message, bool printTop = true, bool printBo
 
 }
 
-
 static void DrawHangman(int guessCount = 0) {
     if (guessCount >= 1) 
         PrintMessage("|", false, false);
@@ -77,10 +76,54 @@ static void DrawHangman(int guessCount = 0) {
 
 }
 
+static void PrintLetters(std::string input, char from, char to) {
+
+    std::string s;
+    for (char i = from; i <= to; i++) {
+        if (input.find(i) == std::string::npos) {
+            s += i;
+            s += " ";
+        } else {
+            s += "  ";
+        }
+    }
+    PrintMessage(s, false, false);
+}
+
+static void PrintAvailableLetters(std::string taken) {
+
+    PrintMessage("Available letters");
+    PrintLetters(taken, 'A', 'M');
+    PrintLetters(taken, 'N', 'Z');
+}
+
+static bool PrintWordAndCheckWin(std::string word, std::string guessed) {
+
+    bool won = true;
+    std::string s;
+    for (int i = 0; i < word.length(); i++) {
+        if (guessed.find(word[i]) == std::string::npos) {
+            won = false;
+            s += "_";
+        } else {
+            s += word[i];
+            s += " ";
+        }
+    }
+    PrintMessage(s, false);
+
+    return won;
+}
 int main() {
 
-    PrintMessage("Hangman");
+    std::string guesses = "ABHJIKKLL";
+
+    PrintMessage("HANG MAN IS COOL");
     DrawHangman(9);
+    PrintAvailableLetters(guesses);
+    PrintMessage("Guess the word");
+    PrintWordAndCheckWin("ALEXES", guesses);
+
     getchar();
 
 
