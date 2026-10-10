@@ -1,3 +1,2 @@
 # Practices
-These are just practices in C/C++ from tutorials and my own programs - branch: main.
-And also OOP from my online course OpenClassrooms. Files of practices and so on - branch: develop.
+This repository contains C/C++ programming exercises. These files come from tutorials, personal programs, and Object-Oriented Programming (OOP) lessons from an OpenClassrooms online course.
